@@ -5,7 +5,7 @@ import { ScheduleLessonCard } from "./ScheduleLessonCard.js";
 import type { LessonDto, ScheduleResponse } from "../../types/api.js";
 import { ScheduleOneDay } from "./ScheduleOneDay.js";
 import { mapDayLessons, toLessonUI } from "../../mappers/lesson.js";
-import { currentWeek, currentWeekType } from "../../lib/scheduleUtils.js"
+import { currentWeek, currentWeekType, SEMESTER_END } from "../../lib/scheduleUtils.js"
 import { WeekBlock } from "./WeekBlock.js";
 
 const WEEKS = {"ch": "числитель", "zn": "знаменатель"};
@@ -64,7 +64,9 @@ export function ScreenSchedule({chSchedule, znSchedule, updateF}: ScreenSchedule
 
     const [selectedWeek, setSelectedWeek] = useState<Date>(() => getWeekStart(selectedDate));
     const prevWeek = addDays(selectedWeek, -7);
+    const prev2Week = addDays(selectedWeek, -14);
     const nextWeek = addDays(selectedWeek, 7);
+    const next2Week = addDays(selectedWeek, 14);
     
 
     const shiftDay = (amount: number) => {
@@ -133,8 +135,11 @@ export function ScreenSchedule({chSchedule, znSchedule, updateF}: ScreenSchedule
     
     useEffect(() => {
         // console.log(selectedDate);
-        setSelectedWeekNum(currentWeek(selectedDate));
-    }, [selectedDate]);
+        if (currentWeek(selectedWeek) === selectedWeekNum)
+            setSelectedWeekNum(currentWeek(selectedDate));
+        else
+            setSelectedWeekNum(currentWeek(selectedWeek));
+    }, [selectedDate, selectedWeek]);
 
 
     const viewportScheduleRef = useRef<HTMLDivElement>(null);
@@ -150,7 +155,7 @@ export function ScreenSchedule({chSchedule, znSchedule, updateF}: ScreenSchedule
     useLayoutEffect(() => {
         const viewport = viewportWeeksRef.current;
         if (viewport) {
-            viewport.scrollLeft = viewport.clientWidth;
+            viewport.scrollLeft = viewport.clientWidth*2;
         }
         // console.log("change");
     }, [selectedWeek])
@@ -175,14 +180,16 @@ export function ScreenSchedule({chSchedule, znSchedule, updateF}: ScreenSchedule
                     if (pageWidth === 0) return;
 
                     const pageIndex = Math.round(viewport.scrollLeft / pageWidth);
-                    const pageOffset = pageIndex - 1;
+                    const pageOffset = pageIndex - 2;
 
                     if (pageOffset !== 0)
                         shiftWeek(pageOffset);
                 }}>
+                <WeekBlock weekStart={prev2Week} activeDate={selectedDate} onDayClick={toggleDayClick}/>
                 <WeekBlock weekStart={prevWeek} activeDate={selectedDate} onDayClick={toggleDayClick}/>
                 <WeekBlock weekStart={selectedWeek} activeDate={selectedDate} onDayClick={toggleDayClick}/>
-                <WeekBlock weekStart={nextWeek} activeDate={selectedDate} onDayClick={toggleDayClick}/>
+                {nextWeek <= SEMESTER_END ? <WeekBlock weekStart={nextWeek} activeDate={selectedDate} onDayClick={toggleDayClick}/> : <div></div>}
+                {next2Week <= SEMESTER_END ? <WeekBlock weekStart={next2Week} activeDate={selectedDate} onDayClick={toggleDayClick}/> : <div></div>}
             </div>
             <div id="horizontal-schedule-viewport"
                 ref={viewportScheduleRef}
@@ -209,12 +216,12 @@ export function ScreenSchedule({chSchedule, znSchedule, updateF}: ScreenSchedule
                 <ScheduleOneDay lessons={
                     mapDayLessons(getLessonsForDate(selectedDate, chSchedule, znSchedule), selectedDate)
                 }/>
-                <ScheduleOneDay lessons={
+                {nextDate <= SEMESTER_END ? <ScheduleOneDay lessons={
                     mapDayLessons(getLessonsForDate(nextDate, chSchedule, znSchedule), nextDate)
-                }/>
-                <ScheduleOneDay lessons={
+                }/> : <div></div>}
+                {next2Date <= SEMESTER_END ? <ScheduleOneDay lessons={
                     mapDayLessons(getLessonsForDate(next2Date, chSchedule, znSchedule), next2Date)
-                }/>
+                }/> : <div></div>}
                 
             </div>
         </div>

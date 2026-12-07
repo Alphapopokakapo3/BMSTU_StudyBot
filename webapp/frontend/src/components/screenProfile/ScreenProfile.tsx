@@ -1,3 +1,7 @@
 export function ScreenProfile() {
-    return "Profile";
+    return (
+        <div className="screen-profile">
+            <span className="label-soon">Скоро здесь что-то будет</span>
+        </div>
+    );
 }

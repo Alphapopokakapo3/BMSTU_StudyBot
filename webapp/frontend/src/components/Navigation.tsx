@@ -22,6 +22,7 @@ function NavigationButton({id, name, icon}: NavigationButtonProps) {
         id={id}
         className="nav-button">
             <div className="nav-button-div">
+
               <img
                 src={icon}
                 width={24}

@@ -88,7 +88,11 @@ body {
 }
 
 .nav-button-image {
+    display: block;
+    width: 24px;
+    height: 24px;
     margin-bottom: 8px;
+    color: currentColor;
 }
 
 .nav-button {
@@ -114,6 +118,7 @@ body {
     flex: 1;
     aspect-ratio: 1;
     max-height: 64px;
+    color: var(--primary);
 }
 
 a.active-now * {
@@ -473,6 +478,11 @@ a.active-now * {
 
 }
 
+.homework-filter {
+    margin-left: 8px;
+    margin-right: 8px;
+}
+
 .homework-viewport {
     display: flex;
     flex-direction: column;
@@ -483,6 +493,7 @@ a.active-now * {
     overflow-y: auto;
     padding-bottom: 16px;
     scrollbar-width: none;
+    border-radius: 16px;
 }
 
 
@@ -613,7 +624,7 @@ a.active-now * {
     flex-direction: row;
     background-color: var(--surface-second);
     padding: 2px;
-    border-radius: 9px;
+    border-radius: 13px;
     height: 48px;
 }
 
@@ -622,7 +633,7 @@ a.active-now * {
     border: none;
     padding-top: 4px;
     padding-bottom: 4px;
-    border-radius: 8px;
+    border-radius: 12px;
     flex: 1;
 }
 
@@ -820,4 +831,27 @@ a.active-now * {
     font-family: 'Nunito SemiBold', sans-serif;
     color: var(--text-first);
     font-size: 16px;
+}
+
+
+
+
+
+
+
+
+
+
+.screen-profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.label-soon {
+    font-family: 'NunitoSans', sans-serif;
+    font-size: 24px;
+    color: var(--text-second);
 }

@@ -1,6 +1,7 @@
 import type {WeekLiter} from '../types/general.ts'
 
 const SEMESTER_START = new Date('2026-08-31T00:00:00.000+00:03');
+export const SEMESTER_END = new Date('2027-01-03T00:00:00.000+00:03');
 
 export function currentWeek(date: Date = new Date(), semester_start: Date = SEMESTER_START): number {
     const nDate = new Date(date);

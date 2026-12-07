@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Calendar, InputField, Select, Slider, SubmitButton, WeekSelect } from "../Custom.js";
-import { currentWeek } from "../../lib/scheduleUtils.js";
+import { currentWeek, SEMESTER_END } from "../../lib/scheduleUtils.js";
 
 import type { LessonDto } from '../../types/api.js';
 import { getLessonsForTwoWeeks } from './newHomeworkUtils.js';
@@ -26,6 +26,11 @@ export function ScreenNewHomework({chSchedule, znSchedule}: ScreenNewHomeworkPro
     
     const [disciplineVariants, setDisciplineVariants] = useState<string[]>(["Hello", "hello2"]);
     const [lessonTypeVariants, setLessonTypeVariants] = useState<Map<string, string>>(homeworkTypeButtonMap);
+
+    // const weeksList = [currentWeek() - 1, currentWeek(), currentWeek()+1];
+    const curWeek = currentWeek();
+    const endWeek = currentWeek(SEMESTER_END);
+    const weeksList = Array.from({ length: endWeek - curWeek + 1 }, (_, i) => curWeek + i);
 
     useEffect(() => {
         const disciplineList = new Set<string>();
@@ -74,6 +79,7 @@ export function ScreenNewHomework({chSchedule, znSchedule}: ScreenNewHomeworkPro
             console.log(nextDate);
             if (nextDate !== undefined) {
                 setDateState(nextDate.slice(0,10));
+                setWeekState(currentWeek(new Date(nextDate)));
             }
         }   
     }
@@ -126,7 +132,7 @@ export function ScreenNewHomework({chSchedule, znSchedule}: ScreenNewHomeworkPro
                 <div className="new-homework-form-item new-homework-date-row">
                     <div className="new-homework-week-item">
                         <span className="new-homework-form-item-title">Неделя</span>
-                        <WeekSelect weeksList={[currentWeek() - 1, currentWeek(), currentWeek()+1]} state={weekState} setState={setWeekState}/>
+                        <WeekSelect weeksList={weeksList} state={weekState} setState={setWeekState}/>
                     </div>
                     <div className="new-homework-date-item">
                         <span className="new-homework-date-title">Дата</span>
